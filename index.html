@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سيجما</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Replaced with CSS variables for theming
+              'brand-bg': 'var(--color-bg)',
+              'brand-surface': 'var(--color-surface)',
+              'brand-primary': 'var(--color-primary)',
+              'brand-secondary': 'var(--color-secondary)',
+              'brand-text': 'var(--color-text)',
+              
+              // Agent colors remain static
+              'agent-o': '#26C6DA',
+              'agent-c': '#4A9EFF',
+              'agent-g': '#10B981',
+              'agent-d': '#8B5CF6',
+              'agent-p': '#A3E635',
+              'agent-a': '#2DD4BF',
+              'agent-e': '#F97316',
+              'agent-h': '#FB7185',
+              'agent-m': '#94a3b8',
+              'agent-k': '#d946ef', // New agent for code
+              'agent-n': '#ec4899', // New agent for intimacy
+              'agent-l': '#f59e0b', // New agent Laila (amber-500)
+              'agent-asran': '#2DD4BF',
+              'agent-x': '#EF4444',
+              'agent-omega': '#FBBF24',
+              'agent-sigma': '#F0F9FF',
+            },
+            fontFamily: {
+              sans: ['Tajawal', 'sans-serif'],
+              mono: ['Fira Code', 'monospace'],
+            },
+            keyframes: {
+              'pulse-red': {
+                '0%, 100%': { backgroundColor: 'rgba(239, 68, 68, 0.5)' }, /* red-500 with 50% opacity */
+                '50%': { backgroundColor: 'rgba(239, 68, 68, 0.2)' }, /* red-500 with 20% opacity */
+              },
+              'pulse-green': {
+                '0%, 100%': { backgroundColor: 'rgba(34, 197, 94, 0.7)' }, /* green-500 with 70% opacity */
+                '50%': { backgroundColor: 'rgba(34, 197, 94, 0.4)' }, /* green-500 with 40% opacity */
+              },
+              'fade-in': {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'blink-caret': {
+                'from, to': { opacity: '1' },
+                '50%': { opacity: '0' },
+              },
+              'slide-up-fade': {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'slide-in-up': {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'synthesis': {
+                '0%': { transform: 'scale(0.8)', opacity: '0.5' },
+                '50%': { transform: 'scale(1.2)', opacity: '1' },
+                '100%': { transform: 'scale(0.8)', opacity: '0.5' },
+              },
+              'slide-in-left': {
+                '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              'scale-in-pop': {
+                '0%': { opacity: '0', transform: 'scale(0.8)' },
+                '80%': { opacity: '1', transform: 'scale(1.05)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              'slide-in-right': {
+                '0%': { opacity: '0', transform: 'translateX(20px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              'glitch': {
+                '0%, 100%': { opacity: '1', transform: 'none' },
+                '25%': { opacity: '0.9', transform: 'translateX(2px) translateY(-1px) skewX(-2deg)' },
+                '50%': { opacity: '0.8', transform: 'translateX(-2px) translateY(1px) skewX(2deg)' },
+                '75%': { opacity: '1', transform: 'translateX(1px) translateY(0px)' },
+              },
+              'gentle-rise': {
+                '0%': { opacity: '0', transform: 'translateY(8px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'shake-and-appear': {
+                '0%': { opacity: '0', transform: 'scale(0.7)' },
+                '50%': { opacity: '1', transform: 'translateX(-2px) rotate(-1.5deg)' },
+                '70%': { transform: 'translateX(2px) rotate(1.5deg)' },
+                '100%': { transform: 'translateX(0) rotate(0deg)' },
+              },
+              'stamp-in': {
+                '0%': { opacity: '0', transform: 'scale(1.15)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              'heart-beat-glow': {
+                '0%, 100%': { filter: 'brightness(1.1)', boxShadow: '0 0 15px 3px rgba(251, 113, 133, 0.4)' },
+                '50%': { filter: 'brightness(1.25)', boxShadow: '0 0 25px 8px rgba(251, 113, 133, 0.6)' },
+              },
+              'light-flash': {
+                '0%': { opacity: '0' },
+                '40%': { opacity: '1', background: 'rgba(251, 191, 36, 0.2)' },
+                '100%': { opacity: '1', background: 'transparent' },
+              },
+              'converge-in': {
+                '0%': { opacity: '0', filter: 'blur(4px)' },
+                '100%': { opacity: '1', filter: 'blur(0px)' },
+              },
+              'stroke-draw': {
+                'to': { strokeDashoffset: '0' },
+              },
+              'path-highlight': {
+                '0%': { backgroundColor: 'rgba(0, 242, 234, 0)' },
+                '50%': { backgroundColor: 'rgba(0, 242, 234, 0.2)' },
+                '100%': { backgroundColor: 'rgba(0, 242, 234, 0)' },
+              },
+            },
+            animation: {
+              'pulse-red': 'pulse-red 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'pulse-green': 'pulse-green 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in': 'fade-in 0.5s ease-out',
+              'typing': 'blink-caret 1s step-end infinite',
+              'slide-up-fade': 'slide-up-fade 0.2s ease-out',
+              'slide-in-up': 'slide-in-up 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+              'synthesis-1': 'synthesis 1.5s ease-in-out infinite',
+              'synthesis-2': 'synthesis 1.5s ease-in-out infinite 0.25s',
+              'synthesis-3': 'synthesis 1.5s ease-in-out infinite 0.5s',
+              'slide-in-left': 'slide-in-left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+              'scale-in-pop': 'scale-in-pop 0.5s ease-out',
+              'slide-in-right': 'slide-in-right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+              'glitch': 'glitch 0.3s ease-in-out',
+              'gentle-rise': 'gentle-rise 0.6s ease-out',
+              'shake-and-appear': 'shake-and-appear 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+              'stamp-in': 'stamp-in 0.4s ease-out',
+              'heart-beat-glow': 'heart-beat-glow 1.5s ease-in-out infinite',
+              'light-flash': 'light-flash 0.7s ease-out',
+              'converge-in': 'converge-in 0.6s ease-in-out',
+              'stroke-draw': 'stroke-draw 1s ease-out forwards',
+              'path-highlight': 'path-highlight 1.5s ease-in-out infinite',
+            },
+            boxShadow: {
+              'glow-o': '0 0 15px 3px rgba(38, 198, 218, 0.4)',
+              'glow-c': '0 0 15px 3px rgba(74, 158, 255, 0.4)',
+              'glow-g': '0 0 15px 3px rgba(16, 185, 129, 0.4)',
+              'glow-d': '0 0 15px 3px rgba(139, 92, 246, 0.4)',
+              'glow-p': '0 0 15px 3px rgba(163, 230, 53, 0.4)',
+              'glow-a': '0 0 15px 3px rgba(45, 212, 191, 0.4)',
+              'glow-asran': '0 0 15px 3px rgba(45, 212, 191, 0.4)',
+              'glow-e': '0 0 15px 3px rgba(249, 115, 22, 0.4)',
+              'glow-h': '0 0 15px 3px rgba(251, 113, 133, 0.4)',
+              'glow-m': '0 0 15px 3px rgba(148, 163, 184, 0.4)',
+              'glow-k': '0 0 15px 3px rgba(217, 70, 239, 0.4)',
+              'glow-n': '0 0 15px 3px rgba(236, 72, 153, 0.4)',
+              'glow-l': '0 0 15px 3px rgba(245, 158, 11, 0.4)',
+              'glow-x': '0 0 15px 3px rgba(239, 68, 68, 0.4)',
+              'glow-omega': '0 0 15px 3px rgba(251, 191, 36, 0.4)',
+              'glow-sigma': '0 0 15px 3px rgba(240, 249, 255, 0.4)',
+            }
+          },
+        },
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^9.0.1",
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.5.0/",
+    "jspdf": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+    "html2canvas": "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-bg font-sans">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
