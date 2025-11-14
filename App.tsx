@@ -1,25 +1,25 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 // FIX: Changed default import to named import for ChatMessage.
-import { ChatMessage } from './components/ChatMessage';
+import { ChatMessage } from './components/ChatMessage.tsx';
 // FIX: Changed default import to named import for ChatInput.
-import { ChatInput } from './components/ChatInput';
+import { ChatInput } from './components/ChatInput.tsx';
 import { generateResponseStream, generateSpeech, analyzeSentiment, ai } from './services/geminiService';
 import { exportTxt, exportHtml, exportPdf } from './services/exportService';
 import { Message, EnhancedSigmaContent, AgentName, LiveAgentStatus, MessageContent, SystemStatus, OutputLength, Session, VoiceDialect, Theme, BackupData, VoiceName, Emotion } from './types';
 import { INITIAL_MESSAGE_CONTENT, AGENT_DETAILS } from './constants';
-import { CouncilChamber } from './components/CouncilChamber';
-import { SigmaIcon } from './components/icons/SigmaIcon';
-import { MenuIcon } from './components/icons/MenuIcon';
+import { CouncilChamber } from './components/CouncilChamber.tsx';
+import { SigmaIcon } from './components/icons/SigmaIcon.tsx';
+import { MenuIcon } from './components/icons/MenuIcon.tsx';
 import * as db from './services/dbService';
 import * as settings from './services/settingsService';
 import { decode, decodeAudioData, encode } from './utils/audioUtils';
 import { useAuth } from './hooks/useAuth';
-import { Auth } from './components/Auth';
+import { Auth } from './components/Auth.tsx';
 import { signOutUser } from './services/authService';
-import { PlusIcon } from './components/icons/PlusIcon';
-import { ExportMenu } from './components/ExportMenu';
+import { PlusIcon } from './components/icons/PlusIcon.tsx';
+import { ExportMenu } from './components/ExportMenu.tsx';
 import { LiveServerMessage, Modality } from '@google/genai';
-import { LiveCallView } from './components/LiveCallView';
+import { LiveCallView } from './components/LiveCallView.tsx';
 
 
 const initialLiveAgentStatuses: LiveAgentStatus[] = Object.keys(AGENT_DETAILS).map(key => ({
